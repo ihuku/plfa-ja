@@ -14,10 +14,6 @@
 agda --no-libraries -i src src/plfa/part1/Naturals.lagda.md
 ```
 
-## 翻訳への参加
-
-誤訳や誤植に気づいたら、該当する章と箇所を [Issues](https://github.com/ihuku/plfa-ja/issues) でお知らせください。修正の際は[翻訳方針](AGENTS.md)と[作業計画](PLAN.md)を参照してください。
-
 ## 出典とライセンス
 
 [原著のソース](https://github.com/plfa/plfa.github.io)をもとに本文と演習を日本語に翻訳し、[補助教材](extras/)を別途作成しています。原著、日本語訳、補助教材には [CC BY 4.0](LICENSE) が適用されます。
