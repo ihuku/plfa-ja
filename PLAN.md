@@ -2,11 +2,40 @@
 
 [作業ルール](AGENTS.md) に従い、節ごとに訳文を確認する。翻訳の確認と Agda の実行結果は別々に記録する。
 
+## 第1部　論理的基礎
+
+[原著の固定版](https://github.com/plfa/plfa.github.io/tree/e5cf3cfc81b95c09e3a648aee5012722ad80f116/src/plfa/part1) を基準に、[全10章](web/TableOfContents.md)を翻訳した。各章を翻訳担当とは別の担当が原文と照合した。
+
+| 章 | 演習見出し | Agda ブロック |
+|---|---:|---:|
+| Naturals | 6 | 23 |
+| Induction | 10 | 21 |
+| Relations | 10 | 38 |
+| Equality | 2 | 34 |
+| Isomorphism | 3 | 25 |
+| Connectives | 7 | 47 |
+| Negation | 5 | 24 |
+| Quantifiers | 10 | 24 |
+| Decidable | 6 | 42 |
+| Lists | 22 | 71 |
+| 合計 | 81 | 349 |
+
+### レビューと検査
+
+- Decidable の含意の否定が「一つ目が成り立ち、二つ目が成り立たない」ことを明示した。Connectives の単位型の説明で積の成分数を明確にし、Lists の map の説明では「終域」を用いた。修正後に再確認した。
+- Quantifiers の偶奇の証明では説明中の変数名をコードに合わせた。Decidable の反映による証明では不等式の判定を「決定手続き」と訳した。演算の性質は「結合律」「交換律」「分配律」に統一した。
+- 見出しの階層、演習名・難易度、明示的な節 ID、Agda コード全体を原著と照合した。第1部の章間リンク38件は日本語版に向け、節の参照先も確認した。未訳の章への参照は英語版に向けた。
+- Naturals 本文の組み込み指定と重複する指定を extras/Check.agda から削除した。標準ライブラリが必要になったため実行手順を更新した。
+
 ## 次の作業
 
-1. [自然数](src/plfa/part1/Naturals.lagda.md) の「Unpacking the inference rules」から再開し、次の「Unpacking the Agda definition」までを訳す。
-2. 自然数の章を最後まで進める。原著で自然数の組み込み設定が現れたら、extras/Check.agda の重複設定を見直す。
-3. 第1部の Induction、Relations、Equality の順に進む。
+作業環境に Agda がなく、型検査は未実施。Agda 2.7.0 と固定版指定の標準ライブラリで以下を実行し、[補助教材](extras/README.md)も確認する。次の翻訳範囲は第2部の Lambda 冒頭。
+
+```sh
+for chapter in src/plfa/part1/*.lagda.md; do
+  agda -l standard-library -i src "$chapter" || exit 1
+done
+```
 
 ## 構成の見直し
 

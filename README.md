@@ -6,12 +6,12 @@
 
 ## 読み方
 
-本文は GitHub 上でそのまま読めます。現在は第1部「論理的基礎」の「自然数」を翻訳中です。
+本文は GitHub 上でそのまま読めます。第1部「論理的基礎」の全10章を収録しています。
 
-演習に取り組むときは、[原著の環境構築ガイド](https://plfa.github.io/GettingStarted/) を参考に Agda を用意してください。`src/plfa/` 以下の各章は、本文と Agda のコードを一つにまとめたファイルです。たとえば「自然数」は、リポジトリのルートから次のコマンドで型検査できます。
+演習に取り組むときは、[原著の環境構築ガイド](https://plfa.github.io/GettingStarted/) を参考に Agda 2.7.0 と原著指定の標準ライブラリを用意し、標準ライブラリを Agda に登録してください。`src/plfa/` 以下の各章は、本文と Agda のコードを一つにまとめたファイルです。たとえば「自然数」は、リポジトリのルートから次のコマンドで型検査できます。
 
 ```sh
-agda --no-libraries -i src src/plfa/part1/Naturals.lagda.md
+agda -l standard-library -i src src/plfa/part1/Naturals.lagda.md
 ```
 
 ## 出典とライセンス
