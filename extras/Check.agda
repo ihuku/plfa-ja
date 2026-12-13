@@ -1,6 +1,6 @@
 module Check where
 
-open import Naturals
+open import plfa.part1.Naturals
 open import Agda.Builtin.Equality using (_≡_; refl)
 
 {-# BUILTIN NATURAL ℕ #-}

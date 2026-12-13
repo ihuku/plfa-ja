@@ -1,16 +1,17 @@
-# 自然数（Naturals） 第1回
-
-[原文](https://plfa.github.io/Naturals/) の冒頭から演習 seven までの日本語訳。独立して試せるようモジュール名を変更した。
+---
+title     : "Naturals: 自然数"
+permalink : /Naturals/
+---
 
 ```agda
-module Naturals where
+module plfa.part1.Naturals where
 ```
 
 夜空には、私が数えきれないほどの星がある。もっとも、肉眼で見える星は5千個に満たない。観測可能な宇宙には、およそ 7 × 10²² 個の星がある。
 
 それでも星の数は有限だ。自然数は無限にある。すべての星に一つずつ番号を振っても、使わずに残った自然数は、初めにあった自然数と同じだけある。
 
-## 自然数は帰納的データ型
+# 自然数は帰納的データ型
 
 0、1、2、3、……。自然数は誰にとってもおなじみだろう。自然数の**型**を `ℕ` と書く。`0`、`1`、`2`、`3` などは `ℕ` 型の**値**であり、このことを `0 : ℕ`、`1 : ℕ`、`2 : ℕ`、`3 : ℕ` などと書く。
 
@@ -40,17 +41,15 @@ data ℕ : Set where
 
 さらに、自然数を作る方法はこの二つに限られる。したがって自然数を順に書き出すと、次のようになる。
 
-| 数字での略記 | 構成子で書いた値 |
-|---|---|
-| 0 | `zero` |
-| 1 | `suc zero` |
-| 2 | `suc (suc zero)` |
-| 3 | `suc (suc (suc zero))` |
-| … | … |
+    zero
+    suc zero
+    suc (suc zero)
+    suc (suc (suc zero))
+    ...
 
 `0` は `zero` の略記だ。`1` は `suc zero`、すなわち 0 の後者（0 の次の自然数）を略記したものだ。`2` は `suc (suc zero)` の略記で、これは `suc 1`、すなわち 1 の後者と同じだ。`3` は 2 の後者の略記で、以下も同様に続く。
 
-## 演習 `seven`（練習）
+## 演習 `seven`（練習） {#seven}
 
 7 を略さずに書こう。下の仮の答えは型検査に通るが、値が違う。
 
@@ -60,7 +59,3 @@ seven = zero
 ```
 
 Emacs で `C-c C-l` を入力して、Agda にファイルを再読み込みさせよう。
-
-**補足**　この段階の数字は説明用の略記だ。解答には `zero` と `suc` を使おう。仮の答えでも型検査に通るのはなぜだろう。[答え合わせの手順](README.md#最初の演習)も参照。
-
-原著 Programming Language Foundations in Agda（Philip Wadler, Wen Kokke, Jeremy G. Siek）。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。訳文と補足も同条件。
